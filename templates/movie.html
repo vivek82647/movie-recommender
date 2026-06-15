@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie Search</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0f0f1a;
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: #1a1a2e;
+            border-radius: 20px;
+            padding: 50px;
+            width: 500px;
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.3);
+            text-align: center;
+        }
+        h1 { color: #a78bfa; font-size: 2rem; margin-bottom: 10px; }
+        p.subtitle { color: #6b7280; margin-bottom: 30px; }
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #6366f1;
+            background: #0f0f1a;
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #6366f1, #a78bfa);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover { opacity: 0.85; }
+        .back { 
+            display: block;
+            margin-bottom: 20px;
+            color: #6366f1;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .back:hover { color: #a78bfa; }
+        .results { margin-top: 30px; text-align: left; }
+        .results h2 { color: #a78bfa; margin-bottom: 15px; font-size: 1.1rem; }
+        .movie-card {
+            background: #0f0f1a;
+            border-left: 4px solid #a78bfa;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            color: #e5e7eb;
+            font-size: 0.95rem;
+        }
+        .error { color: #f87171; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a class="back" href="/">← Back to User Recommender</a>
+        <h1>🔍 Find Similar Movies</h1>
+        <p class="subtitle">Enter a movie name to get similar recommendations</p>
+        <form method="POST">
+            <input type="text" name="movie_name" placeholder="e.g. Toy Story (1995)" required value="{{ movie_name or '' }}">
+            <button type="submit">Find Similar Movies</button>
+        </form>
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+        {% if recommendations %}
+        <div class="results">
+            <h2>🎬 Similar to "{{ movie_name }}":</h2>
+            {% for movie in recommendations %}
+            <div class="movie-card">{{ loop.index }}. {{ movie }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
